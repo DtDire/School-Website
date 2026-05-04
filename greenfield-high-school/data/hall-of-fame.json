@@ -1,0 +1,112 @@
+{
+  "2025": {
+    "first": {
+      "name": "Thando Nkosi",
+      "photo": "thando-nkosi.jpg",
+      "achievements": [
+        "8 Distinctions",
+        "Mathematics (100%)",
+        "Physical Sciences (99%)",
+        "Accounting (98%)",
+        "English (97%)",
+        "History (96%)"
+      ],
+      "quote": "The future belongs to those who believe in the beauty of their dreams."
+    },
+    "second": {
+      "name": "Lerato Molefe",
+      "photo": "lerato-molefe.jpg",
+      "achievements": [
+        "7 Distinctions",
+        "Mathematics (98%)",
+        "Physical Sciences (96%)",
+        "Life Sciences (95%)",
+        "English (94%)"
+      ],
+      "quote": "Hard work beats talent when talent doesn't work hard."
+    },
+    "third": {
+      "name": "James van der Merwe",
+      "photo": "james-van-der-merwe.jpg",
+      "achievements": [
+        "6 Distinctions",
+        "Mathematics (95%)",
+        "Physical Sciences (93%)",
+        "English (92%)",
+        "Geography (91%)"
+      ],
+      "quote": "Success is not final, failure is not fatal."
+    }
+  },
+  "2026": {
+    "first": {
+      "name": "Priya Singh",
+      "photo": "priya-singh.jpg",
+      "achievements": [
+        "9 Distinctions",
+        "Mathematics (100%)",
+        "Physical Sciences (100%)",
+        "Life Sciences (99%)",
+        "English (98%)"
+      ],
+      "quote": "Dream big, work hard, achieve greatness."
+    },
+    "second": {
+      "name": "Sipho Khumalo",
+      "photo": "sipho-khumalo.jpg",
+      "achievements": [
+        "7 Distinctions",
+        "Mathematics (97%)",
+        "Accounting (96%)",
+        "Economics (95%)"
+      ],
+      "quote": "Perseverance is the key to success."
+    },
+    "third": {
+      "name": "Emma de Villiers",
+      "photo": "emma-de-villiers.jpg",
+      "achievements": [
+        "6 Distinctions",
+        "History (94%)",
+        "Geography (93%)",
+        "English (92%)"
+      ],
+      "quote": "Every accomplishment starts with the decision to try."
+    }
+  },
+  "2027": {
+    "first": {
+      "name": "Kagiso Moeketsi",
+      "photo": "kagiso-moeketsi.jpg",
+      "achievements": [
+        "8 Distinctions",
+        "Mathematics (99%)",
+        "Physical Sciences (98%)",
+        "Information Technology (97%)"
+      ],
+      "quote": "Innovation distinguishes between a leader and a follower."
+    },
+    "second": {
+      "name": "Chloe van Wyk",
+      "photo": "chloe-van-wyk.jpg",
+      "achievements": [
+        "7 Distinctions",
+        "Life Sciences (96%)",
+        "English (95%)",
+        "Dramatic Arts (94%)"
+      ],
+      "quote": "Creativity is intelligence having fun."
+    },
+    "third": {
+      "name": "Tumelo Radebe",
+      "photo": "tumelo-radebe.jpg",
+      "achievements": [
+        "6 Distinctions",
+        "Accounting (94%)",
+        "Business Studies (93%)",
+        "Economics (92%)"
+      ],
+      "quote": "The only place where success comes before work is in the dictionary."
+    }
+  }
+}

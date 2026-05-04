@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenfield High School · 2026 Academic Calendar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar">
+      <div class="logo-container">
+        <div class="logo">
+          <img src="assets/images/logo.svg" alt="Greenfield High School Logo" style="height: 40px; margin-right: 8px;">
+          <span class="logo-primary">Greenfield</span>
+          <span class="logo-accent">High</span>
+          <span class="logo-tertiary">School</span>
+        </div>
+        <div class="motto-tagline">“Knowledge · Integrity · Excellence”</div>
+      </div>
+      <div class="hamburger">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="calendar.html">Calendar</a></li>
+        <li><a href="hall-of-fame.html">Hall of Fame</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="school-header">
+      <div class="header-date bounce-hover">
+        <i class="fas fa-calendar-check"></i> 2026 Academic Year
+      </div>
+    </div>
+
+    <div class="calendar-container">
+      <div class="calendar-wrapper">
+        <div class="calendar-header">
+          <button class="nav-btn" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+          <span class="month-year" id="displayMonthYear">January 2026</span>
+          <button class="nav-btn" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="weekdays">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid">
+          <!-- JS fills here -->
+        </div>
+        <div class="calendar-legend">
+          <span><span class="legend-square"></span> School holiday</span>
+          <span><span class="legend-dot red"></span> School day (term)</span>
+          <span><span class="legend-star">★</span> Public holiday</span>
+          <span><span class="legend-circle"></span> Today</span>
+        </div>
+      </div>
+
+      <!-- TERM COUNTDOWN CARDS -->
+      <div class="countdown-row">
+        <div class="countdown-card">
+          <h3><i class="fas fa-play-circle"></i> Term 1 starts</h3>
+          <div class="timer" id="countdown1"></div>
+          <div class="term-date">14 January 2026</div>
+        </div>
+        <div class="countdown-card">
+          <h3><i class="fas fa-play-circle"></i> Term 2 starts</h3>
+          <div class="timer" id="countdown2"></div>
+          <div class="term-date">8 April 2026</div>
+        </div>
+        <div class="countdown-card">
+          <h3><i class="fas fa-play-circle"></i> Term 3 starts</h3>
+          <div class="timer" id="countdown3"></div>
+          <div class="term-date">21 July 2026</div>
+        </div>
+        <div class="countdown-card">
+          <h3><i class="fas fa-play-circle"></i> Term 4 starts</h3>
+          <div class="timer" id="countdown4"></div>
+          <div class="term-date">6 October 2026</div>
+        </div>
+      </div>
+
+      <!-- Quick reference for term dates -->
+      <div class="terms-reference">
+        <h3><i class="fas fa-info-circle"></i> 2026 Term Dates & Holidays</h3>
+        <div class="terms-grid">
+          <div class="term-item">
+            <strong>Term 1:</strong> 14 Jan – 27 Mar <span class="holiday">(Holiday: 28 Mar – 7 Apr)</span>
+          </div>
+          <div class="term-item">
+            <strong>Term 2:</strong> 8 Apr – 26 Jun <span class="holiday">(Holiday: 27 Jun – 20 Jul)</span>
+          </div>
+          <div class="term-item">
+            <strong>Term 3:</strong> 21 Jul – 23 Sep <span class="holiday">(Holiday: 24 Sep – 5 Oct)</span>
+          </div>
+          <div class="term-item">
+            <strong>Term 4:</strong> 6 Oct – 9 Dec <span class="holiday">(Year-end holiday from 10 Dec)</span>
+          </div>
+        </div>
+        <p class="public-holiday-note">
+          <i class="fas fa-star"></i> Special school holiday: 15 June 2026 (Youth Day weekend)
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Greenfield High School, [City]. All rights reserved.</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

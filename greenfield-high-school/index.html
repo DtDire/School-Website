@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Greenfield High School · [City]</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Shared stylesheet -->
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    /* Homepage specific styles – already in main.css, but kept here for clarity */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--greenfield-dark-blue) 0%, #1a4b6d 100%);
+      color: white;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-radius: var(--radius);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .hero-banner h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .hero-banner p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .noticeboard-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 3rem;
+      border-left: 6px solid var(--greenfield-red);
+    }
+    .noticeboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .noticeboard-header h2 {
+      font-size: 2rem;
+      color: var(--greenfield-dark-blue);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .noticeboard-header .badge {
+      background: var(--greenfield-red);
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+    }
+    .circulars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .circular-card {
+      background: #f8fafd;
+      border-radius: 20px;
+      padding: 1.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-left: 4px solid var(--greenfield-red);
+    }
+    .circular-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .circular-date {
+      font-size: 0.8rem;
+      color: var(--greenfield-dark-blue);
+      background: rgba(10,47,68,0.1);
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      margin-bottom: 0.8rem;
+    }
+    .circular-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--greenfield-dark-blue);
+      margin-bottom: 0.5rem;
+    }
+    .circular-excerpt {
+      color: var(--charcoal);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .circular-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .circular-link {
+      color: var(--greenfield-red);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .circular-link i {
+      transition: transform 0.2s;
+    }
+    .circular-link:hover i {
+      transform: translateX(3px);
+    }
+    .btn-download-circular {
+      background: transparent;
+      border: 1px solid var(--greenfield-red);
+      color: var(--greenfield-red);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-download-circular:hover {
+      background: var(--greenfield-red);
+      color: white;
+    }
+    .view-all {
+      text-align: right;
+      margin-top: 1.5rem;
+    }
+    .view-all a {
+      color: var(--greenfield-dark-blue);
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .view-all a:hover {
+      color: var(--greenfield-red);
+    }
+
+    .stats-bar {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      margin: 3rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 1rem;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--greenfield-red);
+    }
+    .stat-label {
+      color: var(--greenfield-dark-blue);
+      font-weight: 500;
+    }
+
+    .explore-section {
+      margin: 4rem 0;
+    }
+    .explore-section h3 {
+      font-size: 2rem;
+      color: var(--greenfield-dark-blue);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .explore-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem 1rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform 0.3s ease;
+      border-top: 4px solid var(--greenfield-red);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .explore-card:hover {
+      transform: translateY(-8px);
+    }
+    .explore-card i {
+      font-size: 3rem;
+      color: var(--greenfield-red);
+      margin-bottom: 1rem;
+    }
+    .explore-card h4 {
+      font-size: 1.4rem;
+      color: var(--greenfield-dark-blue);
+      margin-bottom: 0.5rem;
+    }
+    .explore-card p {
+      color: var(--charcoal);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .explore-card .btn-outline {
+      border: 2px solid var(--greenfield-red);
+      background: transparent;
+      color: var(--greenfield-red);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .explore-card:hover .btn-outline {
+      background: var(--greenfield-red);
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="header">
+    <nav class="navbar">
+      <div class="logo-container">
+        <div class="logo">
+          <!-- Replace with actual school logo -->
+          <img src="assets/images/logo.svg" alt="Greenfield High School Logo" style="height: 40px; margin-right: 8px;">
+          <span class="logo-primary">Greenfield</span>
+          <span class="logo-accent">High</span>
+          <span class="logo-tertiary">School</span>
+        </div>
+        <div class="motto-tagline">“Knowledge · Integrity · Excellence”</div>
+      </div>
+
+      <div class="hamburger">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="calendar.html">Calendar</a></li>
+        <li><a href="hall-of-fame.html">Hall of Fame</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <h1>Greenfield High School</h1>
+      <p>[City] · Excellence in Education since 1952</p>
+    </section>
+
+    <!-- NOTICEBOARD / DASHBOARD (main focus) -->
+    <section class="noticeboard-section">
+      <div class="noticeboard-header">
+        <h2><i class="fas fa-bullhorn" style="color: var(--greenfield-red);"></i> Latest Circulars & Updates</h2>
+        <span class="badge">6 new</span>
+      </div>
+
+      <div class="circulars-grid">
+        <!-- Circular 1 -->
+        <div class="circular-card">
+          <div class="circular-date"><i class="far fa-calendar-alt"></i> 15 Feb 2026</div>
+          <div class="circular-title">Term 1 Newsletter</div>
+          <div class="circular-excerpt">Important dates for Term 1, uniform updates, and sports fixtures.</div>
+          <div class="circular-footer">
+            <a href="#" class="circular-link">Read more <i class="fas fa-arrow-right"></i></a>
+            <button class="btn-download-circular"><i class="fas fa-download"></i> PDF</button>
+          </div>
+        </div>
+        <!-- Circular 2 -->
+        <div class="circular-card">
+          <div class="circular-date"><i class="far fa-calendar-alt"></i> 10 Feb 2026</div>
+          <div class="circular-title">Parent-Teacher Evening</div>
+          <div class="circular-excerpt">Schedule and booking details for the upcoming meetings.</div>
+          <div class="circular-footer">
+            <a href="#" class="circular-link">Read more <i class="fas fa-arrow-right"></i></a>
+            <button class="btn-download-circular"><i class="fas fa-download"></i> PDF</button>
+          </div>
+        </div>
+        <!-- Circular 3 -->
+        <div class="circular-card">
+          <div class="circular-date"><i class="far fa-calendar-alt"></i> 5 Feb 2026</div>
+          <div class="circular-title">Matric Study Camp</div>
+          <div class="circular-excerpt">Information about the Easter holiday study camp for Grade 12s.</div>
+          <div class="circular-footer">
+            <a href="#" class="circular-link">Read more <i class="fas fa-arrow-right"></i></a>
+            <button class="btn-download-circular"><i class="fas fa-download"></i> PDF</button>
+          </div>
+        </div>
+        <!-- Circular 4 -->
+        <div class="circular-card">
+          <div class="circular-date"><i class="far fa-calendar-alt"></i> 28 Jan 2026</div>
+          <div class="circular-title">School Fees 2026</div>
+          <div class="circular-excerpt">Fee structure, payment options, and financial aid deadlines.</div>
+          <div class="circular-footer">
+            <a href="#" class="circular-link">Read more <i class="fas fa-arrow-right"></i></a>
+            <button class="btn-download-circular"><i class="fas fa-download"></i> PDF</button>
+          </div>
+        </div>
+        <!-- Circular 5 -->
+        <div class="circular-card">
+          <div class="circular-date"><i class="far fa-calendar-alt"></i> 20 Jan 2026</div>
+          <div class="circular-title">Sports Trials</div>
+          <div class="circular-excerpt">Athletics, rugby, netball – dates and registration forms.</div>
+          <div class="circular-footer">
+            <a href="#" class="circular-link">Read more <i class="fas fa-arrow-right"></i></a>
+            <button class="btn-download-circular"><i class="fas fa-download"></i> PDF</button>
+          </div>
+        </div>
+        <!-- Circular 6 -->
+        <div class="circular-card">
+          <div class="circular-date"><i class="far fa-calendar-alt"></i> 15 Jan 2026</div>
+          <div class="circular-title">Welcome Back Letter</div>
+          <div class="circular-excerpt">Principal's message and key dates for the new school year.</div>
+          <div class="circular-footer">
+            <a href="#" class="circular-link">Read more <i class="fas fa-arrow-right"></i></a>
+            <button class="btn-download-circular"><i class="fas fa-download"></i> PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="view-all">
+        <a href="#">View all circulars <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Matric Pass Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">52</div>
+        <div class="stat-label">Teachers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">850+</div>
+        <div class="stat-label">Students</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Extracurriculars</div>
+      </div>
+    </div>
+
+    <!-- TEASER SECTIONS – Lure to other pages -->
+    <div class="explore-section">
+      <h3>Discover More at Greenfield</h3>
+      <div class="explore-grid">
+        <!-- About -->
+        <a href="about.html" class="explore-card">
+          <i class="fas fa-school"></i>
+          <h4>About Us</h4>
+          <p>Our history, mission, and leadership team.</p>
+          <span class="btn-outline">Learn More</span>
+        </a>
+        <!-- Admissions -->
+        <a href="admissions.html" class="explore-card">
+          <i class="fas fa-user-plus"></i>
+          <h4>Admissions</h4>
+          <p>Download forms and see our top subjects.</p>
+          <span class="btn-outline">Apply Now</span>
+        </a>
+        <!-- Calendar -->
+        <a href="calendar.html" class="explore-card">
+          <i class="fas fa-calendar-alt"></i>
+          <h4>School Calendar</h4>
+          <p>Term dates, holidays, and events.</p>
+          <span class="btn-outline">View Dates</span>
+        </a>
+        <!-- Hall of Fame -->
+        <a href="hall-of-fame.html" class="explore-card">
+          <i class="fas fa-trophy"></i>
+          <h4>Hall of Fame</h4>
+          <p>Meet our top achievers.</p>
+          <span class="btn-outline">See Stars</span>
+        </a>
+        <!-- Contact -->
+        <a href="contact.html" class="explore-card">
+          <i class="fas fa-phone-alt"></i>
+          <h4>Contact</h4>
+          <p>Get in touch with us.</p>
+          <span class="btn-outline">Reach Out</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Greenfield High School, [City]. All rights reserved.</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
